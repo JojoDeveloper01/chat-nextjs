@@ -7,7 +7,7 @@ if [[ ! -f .env ]]; then
 fi
 DOCKER_CMD=${DOCKER_CMD:-docker}
 $DOCKER_CMD compose pull postgres
-$DOCKER_CMD compose build app
+$DOCKER_CMD compose build --pull app  # --pull: patched base images
 $DOCKER_CMD compose up -d postgres
 $DOCKER_CMD compose run --rm app npx prisma migrate deploy
 $DOCKER_CMD compose up -d app
